@@ -90,6 +90,9 @@ M.colorscheme_conf = {
   citruszest = function()
     use_theme("citruszest")
   end,
+  solarized = function()
+    use_theme("solarized")
+  end,
 }
 
 --- Use a random colorscheme from the pre-defined list of colorschemes.

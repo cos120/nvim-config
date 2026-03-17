@@ -21,7 +21,8 @@ endif
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 if exists('g:fvim_loaded')
   set termguicolors
-  colorscheme gruvbox8_hard
+  set background=light
+  colorscheme solarized
   set guifont=Hack\ NF:h13
   " Cursor tweaks
   FVimCursorSmoothMove v:true

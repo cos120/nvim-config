@@ -5,6 +5,8 @@ command! -bar -bang -nargs=+ -complete=file Edit call utils#MultiEdit([<f-args>]
 call utils#Cabbrev('edit', 'Edit')
 
 call utils#Cabbrev('man', 'Man')
+call utils#Cabbrev('QA', 'qa')
+call utils#Cabbrev('Qa', 'qa')
 
 " show current date and time in human readable format
 command! -nargs=? Datetime echo utils#iso_time(<q-args>)

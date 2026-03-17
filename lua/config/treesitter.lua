@@ -16,6 +16,8 @@ local ensure_installed = {
   "zsh",
 }
 
+local missing_parser_notified = {}
+
 vim.api.nvim_create_autocmd("FileType", {
   pattern = ensure_installed,
 
@@ -33,12 +35,15 @@ vim.api.nvim_create_autocmd("FileType", {
         vim.g.ts_available = available
       end
 
-      if vim.tbl_contains(available, lang) then
-        -- install treesitter parsers and queries
-        local install_msg = string.format("Installing parsers and queries for %s", lang)
-        vim.print(install_msg)
-        require("nvim-treesitter").install(lang)
+      if vim.tbl_contains(available, lang) and not missing_parser_notified[lang] then
+        missing_parser_notified[lang] = true
+        vim.notify(
+          string.format("Missing Treesitter parser for %s. Run :TSInstall %s to install it.", lang, lang),
+          vim.log.levels.WARN,
+          { title = "nvim-treesitter" }
+        )
       end
+      return
     end
 
     if vim.treesitter.language.add(lang) then

@@ -37,5 +37,5 @@ require("diagnostic-conf")
 -- colorscheme settings
 local color_scheme = require("colorschemes")
 
--- Load a random colorscheme
-color_scheme.rand_colorscheme()
+vim.o.background = "light"
+color_scheme.colorscheme_conf.solarized()

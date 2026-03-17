@@ -257,7 +257,7 @@ api.nvim_create_autocmd("BufReadPre", {
 
 -- check if current file is formatted
 local ft_to_command = {
-  python = { "black", "--check" },
+  python = { "ruff", "format", "--check" },
   lua = { "stylua", "--check" },
 }
 

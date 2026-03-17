@@ -128,6 +128,7 @@ opt.mousescroll = { "ver:1", "hor:0" }
 
 -- Disable showing current mode on command line since statusline plugins can show it.
 opt.showmode = false
+opt.laststatus = 3 -- Always show a global statusline
 
 opt.fileformats = { "unix", "dos" } -- Fileformats to use for new files
 

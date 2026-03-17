@@ -34,6 +34,9 @@ local get_py_env = function()
   if venv_name ~= "" then
     return "plain_venv"
   end
+  if not project_root or project_root == "" then
+    return ""
+  end
 
   -- check if this is uv-managed project
   local uv_lock_path = vim.fs.joinpath(project_root, "uv.lock")
@@ -63,9 +66,9 @@ end
 
 -- format current file
 
-local py_fmt_cmd = "!black"
+local py_fmt_cmd = "!ruff format"
 if py_env == "uv" then
-  py_fmt_cmd = "!uv run black"
+  py_fmt_cmd = "!uv run ruff format"
 end
 
 local rhs = string.format("<cmd>silent %s %%<CR>", py_fmt_cmd)

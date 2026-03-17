@@ -45,6 +45,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
           options.items = unique_defs
 
+          --- vim.cmd.tabnew()
+
           -- set the location list
           ---@diagnostic disable-next-line: param-type-mismatch
           vim.fn.setloclist(0, {}, " ", options)
@@ -109,7 +111,7 @@ local enabled_lsp_servers = {
   ruff = "ruff",
   lua_ls = "lua-language-server",
   -- ltex = "ltex-ls",
-  -- clangd = "clangd",
+  clangd = "clangd",
   vimls = "vim-language-server",
   bashls = "bash-language-server",
   yamlls = "yaml-language-server",

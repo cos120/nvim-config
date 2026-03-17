@@ -93,8 +93,26 @@ local plugin_specs = {
   -- Super fast buffer jump
   {
     "smoka7/hop.nvim",
-    keys = { "f" },
-    config = function()
+    version = "*",
+    keys = {
+      {
+        "f",
+        function()
+          require("hop").hint_char2()
+        end,
+        mode = { "n", "v", "o" },
+        remap = true,
+        desc = "nvim-hop char2",
+      },
+    },
+    opts = {
+      case_insensitive = true,
+      char2_fallback_key = "<CR>",
+      quit_key = "<Esc>",
+      match_mappings = { "zh_sc" },
+    },
+    config = function(_, opts)
+      require("hop").setup(opts)
       require("config.nvim_hop")
     end,
   },
@@ -154,6 +172,19 @@ local plugin_specs = {
   { "vague2k/vague.nvim", priority = 1000 },
   { "webhooked/kanso.nvim", priority = 1000 },
   { "zootedb0t/citruszest.nvim", priority = 1000 },
+  {
+    "maxmx03/solarized.nvim",
+    lazy = false,
+    priority = 1000,
+    ---@type solarized.config
+    opts = {},
+    config = function(_, opts)
+      vim.o.termguicolors = true
+      vim.o.background = "light"
+      require("solarized").setup(opts)
+      vim.cmd.colorscheme "solarized"
+    end,
+  },
 
   -- plugins to provide nerdfont icons
   {
@@ -169,7 +200,7 @@ local plugin_specs = {
 
   {
     "nvim-lualine/lualine.nvim",
-    event = "BufRead",
+    event = "VeryLazy",
     cond = firenvim_not_active,
     config = function()
       require("config.lualine")
