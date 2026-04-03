@@ -35,13 +35,11 @@ cmp.setup {
     end,
     ["<CR>"] = cmp.mapping.confirm { select = true },
     ["<C-e>"] = cmp.mapping.abort(),
-    ["<Esc>"] = cmp.mapping(function(fallback)
-      if cmp.visible() then
-        cmp.abort()
-      end
-      fallback()
-    end, { "i", "s" }),
     ["<C-d>"] = cmp.mapping.scroll_docs(-4),
+    --["<Esc>"] = cmp.mapping(function()
+    --  cmp.abort()
+    --  vim.cmd("stopinsert")
+    --end, { "i", "s" }),
     ["<C-f>"] = cmp.mapping.scroll_docs(4),
   },
   sources = {
