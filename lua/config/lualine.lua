@@ -55,8 +55,7 @@ local async_git_status_update = function()
 end
 
 local function get_git_ahead_behind_info()
-  async_git_status_update()
-
+  -- async_git_status_update()
   local status = git_status_cache
   if not status then
     return ""

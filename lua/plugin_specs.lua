@@ -397,6 +397,7 @@ local plugin_specs = {
   -- Git command inside vim
   {
     "tpope/vim-fugitive",
+    enabled = false,
     event = "User InGitRepo",
     config = function()
       require("config.fugitive")
@@ -404,6 +405,7 @@ local plugin_specs = {
   },
   {
     "NeogitOrg/neogit",
+    enabled = false,
     dependencies = {
       "nvim-lua/plenary.nvim", -- required
       "sindrets/diffview.nvim", -- optional - Diff integration
@@ -414,9 +416,10 @@ local plugin_specs = {
   },
 
   -- Better git log display
-  { "rbong/vim-flog", cmd = { "Flog" } },
+  { "rbong/vim-flog", enabled = false, cmd = { "Flog" } },
   {
     "ruifm/gitlinker.nvim",
+    enabled = false,
     event = "User InGitRepo",
     config = function()
       require("config.git-linker")
@@ -426,6 +429,7 @@ local plugin_specs = {
   -- Show git change (change, delete, add) signs in vim sign column
   {
     "lewis6991/gitsigns.nvim",
+    enabled = false,
     config = function()
       require("config.gitsigns")
     end,
@@ -435,6 +439,7 @@ local plugin_specs = {
 
   {
     "sindrets/diffview.nvim",
+    enabled = false,
     cmd = { "DiffviewOpen" },
     config = function()
       require("config.diffview")
